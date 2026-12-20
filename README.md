@@ -82,3 +82,9 @@ The backend uses FastAPI, PyTorch, OpenCV, NumPy, mpi4py, scikit-learn, psutil a
 - Yermakov, Cech, Matas and Fritz. *Deepfake Detection that Generalizes Across Benchmarks*. WACV 2026. [Paper](https://arxiv.org/abs/2508.06248)
 - Shykula and colleagues. *DF26: We Cannot Tell Fake From Real Anymore*. 2026. [Paper](https://arxiv.org/abs/2609.07369)
 - Amdahl. *Validity of the single processor approach to achieving large scale computing capabilities*. AFIPS 1967. [Paper](https://doi.org/10.1145/1465482.1465560)
+
+### Measured local pilot
+
+On the same two selected DF26 clips, sequential execution took **62.78 ± 2.42 s**, and two multiprocessing workers took **61.45 ± 3.38 s** (mean ± sample standard deviation, three trials each). The observed speedup was **1.02×**, with identical frame scores. The small mean difference is within the run-to-run variation. AUROC was **0.00** because the generated clip ranked below the real clip; two videos are insufficient for a detection-quality conclusion.
+
+![Measured two-video CPU runtimes with standard deviations](artifacts/pilot-Multiprocessing/Runtime-%28s%29.png)

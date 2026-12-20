@@ -31,6 +31,7 @@ The consolidated verification passed 15 backend tests, four Playwright viewport 
 | Videos | Mode | Workers | Batch | Trials | Mean ± SD (s) | Speedup | AUROC |
 |---:|---|---:|---:|---:|---:|---:|---:|
 | 2 | Sequential | 1 | 1 | 3 | 62.78 ± 2.42 | 1.000 | 0.000 |
+| 2 | Multiprocessing | 2 | 1 | 3 | 61.45 ± 3.38 | 1.022 | 0.000 |
 
 Full 200-video configurations with an exported repeated result: 0. All other configuration and subset combinations remain unreported. CUDA and true multi-host distributed timings require external hardware. Local MPI uses separate processes on one Ryzen workstation. 
 

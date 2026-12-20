@@ -52,16 +52,30 @@ def report():
       "Conclusion":"DeepTrace connects a verified DF26 selection to reproducible GenD inference and an interactive video-level inspection workflow. The accompanying artifacts identify which configurations actually ran and preserve the experimental conditions needed to extend the comparisons.",
       "Verified references":"Yermakov, A., Cech, J., Matas, J., and Fritz, M. (2026). Deepfake Detection that Generalizes Across Benchmarks. WACV. https://arxiv.org/abs/2508.06248\nShykula, S., et al. (2026). DF26: We Cannot Tell Fake From Real Anymore. https://arxiv.org/abs/2609.07369\nOfficial dataset: https://huggingface.co/datasets/DF26/DF26\nOfficial detector: https://github.com/yermandy/GenD\nAmdahl, G. M. (1967). Validity of the single processor approach to achieving large scale computing capabilities. https://doi.org/10.1145/1465482.1465560"}
     d.add_heading("Table of contents",0)
-    for i,title in enumerate(sections,1):d.add_paragraph(f"{i:02d}     {title}").paragraph_format.space_after=Pt(1)
+    from docx.oxml import OxmlElement
+    from docx.oxml.ns import qn
+    for i,title in enumerate(sections,1):
+        p=d.add_paragraph()
+        p.paragraph_format.space_after=Pt(1)
+        link=OxmlElement("w:hyperlink")
+        link.set(qn("w:anchor"),f"section_{i}")
+        link.append(p.add_run(f"{i:02d}     {title}")._r)
+        p._p.append(link)
     d.add_page_break()
     for i,(title,body) in enumerate(sections.items(),1):
-        d.add_heading(f"{i}. {title}",1)
+        heading=d.add_heading(f"{i}. {title}",1)
+        anchor=OxmlElement("w:bookmarkStart")
+        anchor.set(qn("w:id"),str(i));anchor.set(qn("w:name"),f"section_{i}")
+        heading._p.insert(1,anchor)
+        end=OxmlElement("w:bookmarkEnd");end.set(qn("w:id"),str(i));heading._p.append(end)
         for para in body.splitlines():d.add_paragraph(para)
         if title=="System architecture":
+            d.add_picture(str(ROOT/"docs/architecture.png"),width=Inches(6.1))
+            d.add_paragraph("Figure 1. Local data flow and ownership of inference.",style="Caption")
             path=ROOT/"docs/screenshots/completed-1440.png"
             if not path.exists():path=ROOT/"docs/screenshots/analysis-1440.png"
             d.add_picture(str(path),width=Inches(6.1))
-            d.add_paragraph("Figure 1. Actual local Analysis workspace.",style="Caption")
+            d.add_paragraph("Figure 2. Actual local Analysis workspace.",style="Caption")
         if title=="Performance benchmarking" and runs:
             table=d.add_table(rows=0,cols=7);table.style="Light Shading Accent 1"
             def add(values):

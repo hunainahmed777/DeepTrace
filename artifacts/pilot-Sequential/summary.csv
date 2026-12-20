@@ -1,0 +1,2 @@
+mode,workers,batch,seconds,sd,throughput,speedup,efficiency,amdahl,auroc
+Sequential,1,1,62.778008502334465,2.4186638684202326,0.031858289992197315,1.0,1.0,1.0,0.0

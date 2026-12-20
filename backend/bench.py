@@ -14,6 +14,17 @@ from .settings import DATA, ROOT, REV, DF_REV
 from .dataset import manifest, local
 
 def launch(paths,mode,workers,batch,progress,warmup=False):
+    import fcntl
+    DATA.mkdir(exist_ok=True,parents=True)
+    with (DATA/"inference.lock").open("a") as lock:
+        try:
+            fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        except BlockingIOError:
+            progress("Waiting for local inference slot",0,16*len(paths))
+            fcntl.flock(lock,fcntl.LOCK_EX)
+        return _launch(paths,mode,workers,batch,progress,warmup)
+
+def _launch(paths,mode,workers,batch,progress,warmup=False):
     DATA.mkdir(exist_ok=True,parents=True)
     with tempfile.TemporaryDirectory(dir=DATA) as tmp:
         work=Path(tmp)
@@ -106,6 +117,25 @@ def benchmark(modes, workers, batches, count, repeats, progress, checkpoint=None
         auc,roc=evaluate(group[0]["rows"],[r["label"]=="fake" for r in chosen])
         runs.append(dict(mode=mode,workers=w,batch=b,throughput=count/mean(times),auroc=auc,roc=roc,
                          **metrics,trials=group))
-    return dict(schema=1,model_revision=REV,dataset_revision=DF_REV,platform=platform.platform(),
+    import psutil
+    cpu_file=Path("/proc/cpuinfo")
+    cpu_name=next((line.split(":",1)[1].strip() for line in cpu_file.read_text().splitlines()
+                   if line.startswith("model name")),platform.processor()) if cpu_file.exists() else platform.processor()
+    hardware=dict(processor=cpu_name,physical_cores=psutil.cpu_count(logical=False),
+                  logical_cpus=psutil.cpu_count(),ram_bytes=psutil.virtual_memory().total)
+    if "CUDA GPU" in modes:
+        import torch
+        hardware["gpu"]=torch.cuda.get_device_name()
+        hardware["cuda_runtime"]=torch.version.cuda
+    for run in runs:
+        for trial in run["trials"]:
+            trial["stage_seconds"]={stage:sum(row[stage] for row in trial["rows"])
+                                    for stage in ["extraction","preprocessing","inference"]}
+            trial["communication_seconds"]=sum(a["receive_seconds"] for a in trial["activity"])
+            trial["worker_utilization"]={
+                str(rank):sum(a["busy"] for a in trial["activity"] if a["worker"]==rank)/trial["seconds"]
+                for rank in sorted({a["worker"] for a in trial["activity"]})}
+    return dict(schema=1,hardware=hardware,conditions=dict(warmup="one unscored forward pass",dtype="float32",
+                threads=int(os.environ.get("DEEPTRACE_THREADS","3")),rtol=1e-4,atol=1e-5),model_revision=REV,dataset_revision=DF_REV,platform=platform.platform(),
                 cpu=platform.processor(),versions={k:version(k) for k in ["torch","opencv-python-headless","mpi4py","transformers"]},
                 selection=[r["video_path"] for r in chosen],parallel_fraction=fraction,runs=runs)

@@ -10,3 +10,5 @@
 
 Next step: finish the pilot, verify result export and package genuine measurements.
 The existing 200 digests also match the official LFS SHA-256 values. Raw benchmark trials now checkpoint individually for resumption after interruption. The first timed two-video sequential trial completed in 60.05 s; see the repeated measurements before interpreting scaling.
+- Repeated sequential pilot complete: 62.78 ± 2.42 seconds for two DF26 videos, three repetitions. Numerical differences were within tolerance. The pilot AUROC was 0.00 (one video per class).
+- Installation and stop/start passed. Final consolidated verification so far: 15 backend tests, four browser tests, TypeScript check and production build passed. Multiprocessing and MPI repetitions are running.

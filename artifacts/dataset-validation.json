@@ -1,0 +1,20 @@
+{
+  "revision": "a0f2408b74048faf13b1a26e05be768789a2a29e",
+  "seed": 231156,
+  "classes": {
+    "real": 100,
+    "fake": 100
+  },
+  "generators": {
+    "LTX_2.3_distilled_t2v": 15,
+    "HunyuanVideo_1.5_14b_t2v": 18,
+    "HunyuanVideo_1.5_14b_i2v": 17,
+    "Wan_2.2_14b_t2v": 15,
+    "LTX_2.3_distilled_i2v": 20,
+    "Wan_2.2_14b_i2v": 15
+  },
+  "files": 200,
+  "bytes": 254826738,
+  "verified_sample_decodes": 3200,
+  "manifest_digest": "ba3316fd332aaa6af6464e8116d22e93da567267629abf64978b9a7f57896267"
+}

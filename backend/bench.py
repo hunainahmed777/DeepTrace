@@ -55,7 +55,7 @@ def evaluate(rows, labels):
     fpr,tpr,_=roc_curve(labels,scores)
     return float(roc_auc_score(labels,scores)),list(map(list,zip(fpr,tpr)))
 
-def benchmark(modes, workers, batches, count, repeats, progress):
+def benchmark(modes, workers, batches, count, repeats, progress, checkpoint=None):
     rows=manifest()
     per=count//2
     chosen=[r for label in ("real","fake") for r in [x for x in rows if x["label"]==label][:per]]
@@ -65,6 +65,15 @@ def benchmark(modes, workers, batches, count, repeats, progress):
     for m in modes:
         if m=="Sequential": continue
         configs.extend([(m,1,b) for b in batches] if m=="CUDA GPU" else [(m,w,1) for w in workers])
+    if checkpoint:
+        import hashlib
+        protocol = hashlib.sha256()
+        for name in ["frames.py","model.py","pipeline.py","mpi.py","runner.py"]:
+            protocol.update((ROOT/"backend"/name).read_bytes())
+        protocol.update(json.dumps([REV, DF_REV, [r["sha256"] for r in chosen], platform.node(), platform.platform(),
+                                    version("torch"), os.environ.get("DEEPTRACE_THREADS","3")]).encode())
+        checkpoint=Path(checkpoint)/protocol.hexdigest()[:16]
+        checkpoint.mkdir(parents=True,exist_ok=True)
     runs=[]
     reference=None
     for mode,w,b in configs:
@@ -72,7 +81,14 @@ def benchmark(modes, workers, batches, count, repeats, progress):
         for rep in range(repeats):
             def update(stage,done,total):
                 progress(f"{mode} · run {rep+1}/{repeats} · {stage}",len(runs)*repeats*count*16+rep*count*16+done,len(configs)*repeats*count*16)
-            out=launch(paths,mode,w,b,update,True)
+            trial=checkpoint/f"{mode}-{w}-{b}-{rep}.json" if checkpoint else None
+            if trial and trial.exists():
+                out=json.loads(trial.read_text())
+            else:
+                out=launch(paths,mode,w,b,update,True)
+                if trial:
+                    from .runner import atomic
+                    atomic(trial,out)
             if any("error" in r for r in out["rows"]):
                 raise ValueError("Incomplete video coverage: "+next(r["error"] for r in out["rows"] if "error" in r))
             matrix=np.array([r["scores"] for r in out["rows"]])

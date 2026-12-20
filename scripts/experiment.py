@@ -22,7 +22,7 @@ def main():
         nonlocal last
         if (stage,i)!=last:print(stage,i,n,flush=True)
         last=stage,i
-    result=benchmark(modes,args.workers,args.batches,args.subset,args.repeats,progress)
+    result=benchmark(modes,args.workers,args.batches,args.subset,args.repeats,progress,ROOT/"data"/"benchmark-checkpoints")
     args.output.parent.mkdir(parents=True,exist_ok=True)
     tmp=args.output.with_suffix(".partial")
     tmp.write_text(json.dumps(result,indent=2))

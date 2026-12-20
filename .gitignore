@@ -41,3 +41,4 @@ playwright-report/
 *.env
 *.env.*
 .npmrc
+artifacts/GIT_RECEIPT.json

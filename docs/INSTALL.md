@@ -15,3 +15,5 @@ Use `./run_benchmarks.sh --help` to list the experiment options. `--mode cpu-sui
 The CPU package is intentional for this laptop. For NVIDIA T4 experiments use the Colab notebook with Colab’s CUDA-enabled PyTorch installation. Upload the project ZIP and authenticate in the notebook. Export its JSON through the notebook and use **Results → Import benchmark** locally. Check the recorded device and software versions before comparing results from different hosts.
 
 The DF26 credential, raw clips, local uploads, database, virtual environment, models, run logs and Node modules are excluded from the submission.
+
+For an MPICH cluster with shared storage and matching installations, set `DEEPTRACE_MPI_HOSTFILE` to an MPICH host file. Set `DEEPTRACE_MPIEXEC` to select your launcher. Each rank must be able to open the same absolute working paths. Local single-host MPI was tested here.

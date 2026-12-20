@@ -32,8 +32,10 @@ def _launch(paths,mode,workers,batch,progress,warmup=False):
         (work/"config.json").write_text(json.dumps(cfg))
         cmd=[sys.executable,"-m","backend.runner",tmp]
         if mode.startswith("MPI"):
-            exe=shutil.which("mpiexec") or str(Path(sys.executable).parent/"mpiexec")
-            cmd=[exe,"-n",str(workers+1),*cmd]
+            exe=os.environ.get("DEEPTRACE_MPIEXEC") or shutil.which("mpiexec") or shutil.which("mpirun") or str(Path(sys.executable).parent/"mpiexec")
+            hostfile=os.environ.get("DEEPTRACE_MPI_HOSTFILE")
+            hosts=["-f",hostfile] if hostfile else []
+            cmd=[exe,*hosts,"-n",str(workers+1),*cmd]
         env=dict(os.environ,OMP_NUM_THREADS="1",OPENBLAS_NUM_THREADS="1",MKL_NUM_THREADS="1")
         with (DATA/"last-run.log").open("w") as log:
             p=subprocess.Popen(cmd,cwd=ROOT,stdout=log,stderr=log,env=env)

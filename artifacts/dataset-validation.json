@@ -16,5 +16,6 @@
   "files": 200,
   "bytes": 254826738,
   "verified_sample_decodes": 3200,
-  "manifest_digest": "ba3316fd332aaa6af6464e8116d22e93da567267629abf64978b9a7f57896267"
+  "manifest_digest": "ba3316fd332aaa6af6464e8116d22e93da567267629abf64978b9a7f57896267",
+  "matched_official_lfs_sha256": 200
 }

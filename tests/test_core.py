@@ -112,3 +112,12 @@ def test_prepared_manifest():
     if not rows:pytest.skip("DF26 credentials and local data required")
     assert len(rows)==200 and len(set(r["video_path"] for r in rows))==200
     assert all(dataset.local(r).stat().st_size==int(r["file_size_bytes"]) for r in rows)
+
+def test_benchmark_import(client):
+    from backend.settings import REV,DF_REV
+    trial={"mode":"Sequential","seconds":2,"activity":[],"rows":[dict(scores=[x]*16,score=x) for x in (.1,.9)]}
+    run=dict(mode="Sequential",workers=1,batch=1,seconds=2,sd=0,speedup=1,throughput=1,auroc=1,roc=[[0,0],[0,1],[1,1]],efficiency=1,amdahl=1,trials=[trial]*3)
+    report=dict(schema=1,model_revision=REV,dataset_revision=DF_REV,selection=["real/a.mp4","fake/b.mp4"],runs=[run],parallel_fraction=.2)
+    assert client.post("/api/import",files={"file":("fixture.json",json.dumps(report))}).status_code==200
+    run["seconds"]=8
+    assert client.post("/api/import",files={"file":("fixture.json",json.dumps(report))}).status_code==422

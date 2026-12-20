@@ -6,7 +6,7 @@ import random
 import shutil
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from huggingface_hub import hf_hub_download
+from huggingface_hub import HfApi, hf_hub_download
 from .settings import DATA, DF_REV
 
 MANIFEST = DATA / "df26.json"
@@ -37,6 +37,14 @@ def prepare(progress=lambda *args: None):
     metadata = hf_hub_download(filename="metadata/videos.csv", **options)
     with open(metadata) as src:
         rows = select(csv.DictReader(src))
+    paths=[r["video_path"] for r in rows]
+    trusted={}
+    api=HfApi()
+    for start in range(0,len(paths),50):
+        for entry in api.get_paths_info("DF26/DF26",paths[start:start+50],repo_type="dataset",revision=DF_REV):
+            if entry.lfs: trusted[entry.path]=entry.lfs.sha256
+    if set(paths)!=set(trusted):
+        raise ValueError("Official file digests unavailable for part of the selection")
     required = sum(int(r["file_size_bytes"]) for r in rows if not local(r).exists())
     if shutil.disk_usage(DATA).free < required + 100_000_000:
         raise ValueError("Insufficient storage for selected DF26 videos")
@@ -44,7 +52,11 @@ def prepare(progress=lambda *args: None):
         path = Path(hf_hub_download(filename=row["video_path"], **options))
         if path.stat().st_size != int(row["file_size_bytes"]):
             raise ValueError("Dataset file size mismatch")
-        row["sha256"] = digest(path)
+        expected=trusted[row["video_path"]]
+        if digest(path)!=expected:
+            path=Path(hf_hub_download(filename=row["video_path"],force_download=True,**options))
+            if digest(path)!=expected: raise ValueError("Official DF26 digest mismatch")
+        row["sha256"] = expected
         return row
     with ThreadPoolExecutor(4) as pool:
         for i, row in enumerate(pool.map(download, rows), 1):

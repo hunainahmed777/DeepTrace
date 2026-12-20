@@ -177,20 +177,11 @@ def export(key:str,fmt:str):
 
 @app.post("/api/import")
 def import_benchmark(file:UploadFile):
-    from .bench import statistics
+    from .imports import validate_report
     try:
         raw=file.file.read(32_000_001)
         if len(raw)>32_000_000: raise ValueError()
-        obj=json.loads(raw)
-        assert obj["schema"]==1 and obj["model_revision"]==REV and obj["dataset_revision"]==DF_REV
-        assert len(obj["selection"])>=2 and obj["runs"][0]["mode"]=="Sequential"
-        for run in obj["runs"]:
-            assert run["mode"] in MODES and len(run["trials"])>=3
-            assert all(math.isfinite(run[k]) for k in ("seconds","sd","speedup","throughput","auroc"))
-            assert all(len(t["rows"])==len(obj["selection"]) for t in run["trials"])
-            for t in run["trials"]:
-                assert all(len(r["scores"])==16 and all(0<=s<=1 for s in r["scores"]) for r in t["rows"])
-            assert isinstance(run["roc"],list)
+        obj=validate_report(json.loads(raw))
         key=store.save("benchmark",dict(obj,name="Imported DF26 benchmark",mode="Imported"))
     except (KeyError,ValueError,TypeError,AssertionError,IndexError):
         raise HTTPException(422,"Invalid DeepTrace benchmark export")

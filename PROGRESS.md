@@ -9,3 +9,4 @@
 | Final submission | Proposal and UI reference reviewed. | Notebook, final Word report, README, viva guide, ZIP and synchronization audit. |
 
 Next step: finish the pilot, verify result export and package genuine measurements.
+The existing 200 digests also match the official LFS SHA-256 values. Raw benchmark trials now checkpoint individually for resumption after interruption. The first timed two-video sequential trial completed in 60.05 s; see the repeated measurements before interpreting scaling.

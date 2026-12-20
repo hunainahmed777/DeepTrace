@@ -18,7 +18,7 @@ def work(request,progress):
     keys=[]
     for row,v,key in zip(result["rows"],videos,cfg["videos"]):
         keys.append(store.save("analysis",dict(row,name=v["name"],video=key,mode=cfg["mode"],
-                       workers=result["workers"],batch=result["batch"],job_seconds=result["seconds"])))
+                       duration=v["duration"],workers=result["workers"],batch=result["batch"],job_seconds=result["seconds"])))
     return keys
 
 if __name__=="__main__":

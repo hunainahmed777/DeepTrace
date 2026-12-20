@@ -32,3 +32,9 @@ The timing differences are small relative to the observed variation. Video AUROC
 - Estimated remaining time: about 4–6 laptop-hours for the adjusted CPU study, extrapolated from the pilots. Allow roughly 1–3 additional hours for one T4 evaluation, verification and report/ZIP refresh, subject to Colab access. A complete repeated CUDA matrix with a same-host 200-video CPU baseline would take additional, unmeasured time.
 - Optional simplification: retain raw trial JSON; consolidate duplicate baseline graphs and overlapping progress/audit summaries into one comparison and one report. Nothing was removed.
 - Next step requires a new instruction. No experiments are queued.
+
+## Final checkpoint
+
+The consolidated suite passed 15 backend tests and 4 browser tests. TypeScript checking and production build passed. One real DF26 MPI Dynamic trial completed in 62.48 s, with zero maximum frame-score difference against the sequential baseline. Its raw output is in `artifacts/pilot-MPI-Dynamic/trial.json`. Additional repetitions were stopped to honor the requested time limit.
+
+Kaggle account authentication and notebook listing succeeded. GPU inference was not run. The gated DF26 Hugging Face credential must be made available inside a GPU runtime. The existing `notebooks/DeepTrace_T4.ipynb` prepares the dataset and runs `python -m scripts.t4_evaluation`. The 20-video CPU study can be resumed with `./scripts/cpu_study.sh`. No 20-video comparison or full 200-video AUROC is claimed.

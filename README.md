@@ -92,3 +92,5 @@ The backend uses FastAPI, PyTorch, OpenCV, NumPy, mpi4py, scikit-learn, psutil a
 On the same two selected DF26 clips, sequential execution took **62.78 ± 2.42 s**, and two multiprocessing workers took **61.45 ± 3.38 s** (mean ± sample standard deviation, three trials each). The observed speedup was **1.02×**, with identical frame scores. The small mean difference is within the run-to-run variation. AUROC was **0.00** because the generated clip ranked below the real clip; two videos are insufficient for a detection-quality conclusion.
 
 ![Measured two-video CPU runtimes with standard deviations](artifacts/pilot-Multiprocessing/Runtime-%28s%29.png)
+
+A single MPI Dynamic pilot on the same two clips took 62.48 seconds and matched the sequential frame scores exactly. Its raw trial is in `artifacts/pilot-MPI-Dynamic/trial.json`. Three repetitions and the 20-video study remain outstanding. Kaggle authentication was verified, while the gated DF26 credential still needs to be configured as a runtime secret for GPU evaluation. The provided Colab notebook runs the same full-set CUDA evaluation.

@@ -37,3 +37,30 @@ def validate_report(obj):
                 checked(math.isclose(mean(values),row["score"],abs_tol=1e-7))
         checked(math.isclose(mean(times),run["seconds"]) and math.isclose(stdev(times),run["sd"],abs_tol=1e-10))
     return obj
+
+def validate_evaluation(obj):
+    from .bench import evaluate
+    from .dataset import manifest
+    from statistics import mean
+    checked(obj["schema"]==1 and obj["kind"]=="evaluation" and obj["model_revision"]==REV and obj["dataset_revision"]==DF_REV)
+    checked(obj["expected"]==200 and obj["mode"]=="CUDA GPU" and "T4" in obj["device"] and obj["batch"] in (1,8,16,32))
+    checked(finite(obj["seconds"]) and obj["seconds"]>0)
+    rows=obj["rows"]
+    checked(len(rows)==200 and len({r["video_path"] for r in rows})==200)
+    checked(sum(r["label"]=="real" for r in rows)==100 and sum(r["label"]=="fake" for r in rows)==100)
+    local=manifest()
+    if local:checked([(r["video_path"],r["label"]) for r in rows]==[(r["video_path"],r["label"]) for r in local])
+    complete=[]
+    for row in rows:
+        if "error" in row:
+            checked(isinstance(row["error"],str) and "score" not in row)
+            continue
+        scores=row["scores"]
+        checked(len(scores)==len(row["timestamps"])==16 and all(finite(s) and 0<=s<=1 for s in scores))
+        checked(math.isclose(mean(scores),row["score"],abs_tol=1e-7))
+        complete.append(row)
+    checked(len(complete)==obj["completed"])
+    auc,roc=evaluate(complete,[r["label"]=="fake" for r in complete]) if complete else (None,[])
+    checked(obj["auroc"]==auc or (auc is not None and finite(obj["auroc"]) and math.isclose(obj["auroc"],auc)))
+    obj["roc"]=roc
+    return obj

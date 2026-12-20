@@ -55,7 +55,7 @@ The consolidated verification passed 15 backend tests, four Playwright viewport 
 
 """+'\n'.join(summary)+f"""
 
-Full 200-video configurations with an exported repeated result: {full}. All other configuration and subset combinations remain unreported. CUDA and true multi-host distributed timings require external hardware. Local MPI uses separate processes on one Ryzen workstation. {face}
+The revised local timing protocol is fixed at 10 real plus 10 open-weight generated videos, three repetitions per configuration. The full 200-video evaluation is reserved for Colab T4. Two-video pilots are preserved separately. Full 200-video configurations with an exported repeated result: {full}. All other configuration and subset combinations remain unreported. CUDA and true multi-host distributed timings require external hardware. Local MPI uses separate processes on one Ryzen workstation. {face}
 
 ## 5. Final submission
 

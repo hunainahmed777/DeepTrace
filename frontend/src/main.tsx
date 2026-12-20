@@ -2,19 +2,21 @@ import {useEffect,useRef,useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import {Plus,X,FileVideo,Upload} from 'lucide-react'
 import {Workspace} from './Analysis'
-import {Configuration,Dataset,History,Measurements} from './Pages'
+import {Configuration,Dataset,History,Measurements,Exports} from './Pages'
 import {api,post,defaults,Analysis,Benchmark,Config,Hardware,Job,Video} from './types'
 import './style.css'
 
 function App(){
  const [page,tab]=useState('Analysis'),[hw,hardware]=useState<Hardware>(),[files,pick]=useState<File[]>([]),[cfg,config]=useState<Config>(defaults)
  const [video,select]=useState<Video>(),[result,record]=useState<Analysis>(),[bench,measurement]=useState<Benchmark>(),[tick,refresh]=useState(0)
+ const [evaluation,setEvaluation]=useState<{id:string,completed:number,expected:number,auroc:number|null,seconds:number,device:string}>()
  const [task,setTask]=useState<{id:string,kind:string}|undefined>(()=>JSON.parse(sessionStorage.getItem('task')||'null')),[job,state]=useState<Job>(),[err,error]=useState(''),[busy,uploading]=useState(false),[notice,note]=useState('')
  const dialog=useRef<HTMLDialogElement>(null)
  const fail=(e:unknown)=>error(e instanceof Error?e.message:String(e))
  useEffect(()=>{api<Hardware>('status').then(hardware).catch(fail)},[tick])
  async function open(id:string,kind:string){
-  if(kind==='benchmark'){measurement({...await api<Benchmark>('results/'+id),id});tab('Benchmarks')}
+  if(kind==='evaluation'){setEvaluation({...await api<NonNullable<typeof evaluation>>('results/'+id),id});tab('Results')}
+  else if(kind==='benchmark'){measurement({...await api<Benchmark>('results/'+id),id});tab('Benchmarks')}
   else{const r=await api<Analysis>('results/'+id);record({...r,id});select({id:r.video,name:r.name,duration:r.duration});tab('Analysis')}
  }
  useEffect(()=>{
@@ -51,7 +53,8 @@ function App(){
  {page==='Analysis'&&<Workspace video={video} result={result} job={task?.kind==='analysis'?job:undefined} select={()=>modal()} drop={f=>modal(f)}/>}
  {page==='Dataset'&&<Dataset tick={tick} job={!!task} start={k=>start(k).catch(fail)} fail={fail}/>}
  {page==='Results'&&<History tick={tick} open={(id,k)=>open(id,k).catch(fail)} fail={fail} imported={()=>refresh(n=>n+1)}/>}
- {page==='Benchmarks'&&<><div className="pagetitle"><h1>Benchmarks</h1></div><section className="panel"><h2>Performance experiment</h2><div className="formgrid"><Configuration cfg={cfg} set={config} hw={hw}/><label>Balanced DF26 subset<select value={cfg.subset} onChange={e=>config({...cfg,subset:+e.target.value})}>{[2,10,50,200].map(n=><option value={n} key={n}>{n} videos</option>)}</select></label><label>Repetitions<input type="number" min="3" max="20" value={cfg.repeats} onChange={e=>config({...cfg,repeats:+e.target.value})}/></label></div><button className="primary" disabled={!!task||!hw?.dataset} onClick={()=>start('benchmark').catch(fail)}>Run benchmark</button>{!hw?.dataset&&<p>Prepare DF26 on the Dataset page to run a benchmark.</p>}</section>{bench&&<Measurements b={bench}/>}</>}
+ {page==='Results'&&evaluation&&<section className="panel"><h2>DF26 evaluation</h2><p>{evaluation.device} · {evaluation.completed}/{evaluation.expected} videos · {evaluation.seconds.toFixed(2)} s</p><p>Video AUROC {evaluation.auroc?.toFixed(4)??'Unavailable'}</p><Exports id={evaluation.id}/></section>}
+ {page==='Benchmarks'&&<><div className="pagetitle"><h1>Benchmarks</h1></div><section className="panel"><h2>Performance experiment</h2><div className="formgrid"><Configuration cfg={cfg} set={config} hw={hw}/><label>Balanced DF26 subset<select value={cfg.subset} onChange={e=>config({...cfg,subset:+e.target.value})}>{[2,10,20,50,200].map(n=><option value={n} key={n}>{n} videos</option>)}</select></label><label>Repetitions<input type="number" min="3" max="20" value={cfg.repeats} onChange={e=>config({...cfg,repeats:+e.target.value})}/></label></div><button className="primary" disabled={!!task||!hw?.dataset} onClick={()=>start('benchmark').catch(fail)}>Run benchmark</button>{!hw?.dataset&&<p>Prepare DF26 on the Dataset page to run a benchmark.</p>}</section>{bench&&<Measurements b={bench}/>}</>}
  </main><dialog ref={dialog} onClick={e=>{if(e.target===dialog.current&&!busy)dialog.current.close()}}><div className="toolbar"><h2>New analysis</h2><button aria-label="Close dialog" disabled={busy} onClick={()=>dialog.current?.close()}><X size={19}/></button></div>
  <label className="filepick"><Upload size={24}/>{files.length?files.length+' selected · '+files[0].name:'Choose video files'}<input type="file" multiple accept="video/*,.mkv,.avi" onChange={e=>pick(Array.from(e.target.files||[]))}/></label>
  <Configuration cfg={cfg} set={config} hw={hw}/>{err&&<p role="alert">{err}</p>}<button className="primary start" disabled={!files.length||busy||!!task} onClick={submit}><FileVideo size={17}/>{busy?'Uploading…':'Start analysis'}</button></dialog></>

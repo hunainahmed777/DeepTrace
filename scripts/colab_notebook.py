@@ -28,7 +28,12 @@ print('Prepared', prepare())
 print('Validated', validate())
 import subprocess
 subprocess.run(['bash','scripts/model_setup.sh'],check=True)""")
-md("## Inference and measurement\nA warm-up forward pass precedes each independent trial. The full run compares the sequential CPU baseline on this Colab host with frame batches of 1, 8, 16 and 32. Keep the runtime connected until export.")
+md("## Final 200-video evaluation on T4\nThe adjusted local CPU scaling study uses 10 real and 10 open-weight generated clips. Here the full fixed 100 + 100 subset is evaluated on the T4. Save the detection output before the longer optional performance study. Failed clips remain in the export with coverage reported.")
+code("""import sys, json, shutil
+subprocess.run([sys.executable,'-m','scripts.t4_evaluation'],check=True)
+files.download('artifacts/t4-evaluation/evaluation.json')
+files.download('artifacts/t4-evaluation/videos.csv')""")
+md("## Optional repeated GPU performance study\nA warm-up forward pass precedes each independent trial. The full run compares the sequential CPU baseline on this Colab host with frame batches of 1, 8, 16 and 32. Keep the runtime connected until export.")
 code("""import sys
 subprocess.run([sys.executable,'-m','scripts.experiment','--mode','CUDA GPU','--subset','200','--batches','1','8','16','32','--repeats','3','--output','artifacts/t4/benchmark.json'],check=True)""")
 code("""import json, shutil

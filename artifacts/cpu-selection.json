@@ -1,0 +1,127 @@
+{
+  "revision": "a0f2408b74048faf13b1a26e05be768789a2a29e",
+  "seed": 231156,
+  "policy": "First 10 rows per label in the fixed 100+100 DF26 manifest",
+  "videos": [
+    {
+      "video_path": "real/Official_Statement/007_2.mp4",
+      "label": "real",
+      "generator": "real",
+      "sha256": "e9f1fe46a832547ff9891fa2c89df20f3d0885821a123964ab55f0a7adf13351"
+    },
+    {
+      "video_path": "real/Official_Statement/003_5.mp4",
+      "label": "real",
+      "generator": "real",
+      "sha256": "fd4f006842dc0a8e1a99cb7000aabc34f136c82d7c06f5c132ffc5bf915499b4"
+    },
+    {
+      "video_path": "real/Direct_to_Camera_Casual/WlxO_clU4mA_0_90to646.mp4",
+      "label": "real",
+      "generator": "real",
+      "sha256": "f87113b67e37ce04c8dfab4e39a7bec53caf28e47e1088a59df742d23331fa8c"
+    },
+    {
+      "video_path": "real/Studio_Interview/NFGoMhTg9NQ_10_22to283.mp4",
+      "label": "real",
+      "generator": "real",
+      "sha256": "c7b2e1293d388ea2aecc4a4d8a724d21aa70614cc99b25e7490f82bfea426158"
+    },
+    {
+      "video_path": "real/Direct_to_Camera_Casual/9EvpS4VorJU_6_0to200.mp4",
+      "label": "real",
+      "generator": "real",
+      "sha256": "475ad6d875b788af8f4266bf828f3ec7593fbc3164e1da26f0bf58eb827d444f"
+    },
+    {
+      "video_path": "real/Direct_to_Camera_Casual/gtFR8E2hrPg_13_0to347.mp4",
+      "label": "real",
+      "generator": "real",
+      "sha256": "380d51da63fe85cbe2f6ee2811cdec68fbf2aad1582fba2557d37aec8559c391"
+    },
+    {
+      "video_path": "real/Direct_to_Camera_Casual/Tl880nMB2HU_0_0to243.mp4",
+      "label": "real",
+      "generator": "real",
+      "sha256": "8b248e1d48484fe7ba1984b8eecd9ff36ffc0d29d2759fa24093f493d01037ed"
+    },
+    {
+      "video_path": "real/Studio_Interview/_kG1KhBs1XA_7_27to507.mp4",
+      "label": "real",
+      "generator": "real",
+      "sha256": "cc486132d434f4282fb38fe1d94951fbd3dacd96715ffa897306b3ee85bda783"
+    },
+    {
+      "video_path": "real/Studio_Interview/EGQCCxHm-cs_8_20to372.mp4",
+      "label": "real",
+      "generator": "real",
+      "sha256": "14f3b3c3c950ec9af953f581722dfa82f5bbb71a84f88d93741095092b4e70a9"
+    },
+    {
+      "video_path": "real/Direct_to_Camera_Casual/ptSeCNzZTq8_26_44to338.mp4",
+      "label": "real",
+      "generator": "real",
+      "sha256": "c582807be469f4fd4d420a70d65786b3388f509d6ca239c7536f25bb6ba4ec1d"
+    },
+    {
+      "video_path": "fake/Direct_to_Camera_Casual/LTX_2.3_distilled_t2v/bLa4bz_g6n8_0_0to451.mp4",
+      "label": "fake",
+      "generator": "LTX_2.3_distilled_t2v",
+      "sha256": "9c201a543aaef7e936a95aa3743de385927d72ac2354696733162aedccfaba4d"
+    },
+    {
+      "video_path": "fake/Direct_to_Camera_Casual/HunyuanVideo_1.5_14b_t2v/L3tbzaNrCWo_12_348to1217.mp4",
+      "label": "fake",
+      "generator": "HunyuanVideo_1.5_14b_t2v",
+      "sha256": "2eed403bf41cd452eecbb50327be593b9d9aa0b87be42463771efd42ce145666"
+    },
+    {
+      "video_path": "fake/Direct_to_Camera_Casual/LTX_2.3_distilled_t2v/GX6n18_rTjg_29_0to276.mp4",
+      "label": "fake",
+      "generator": "LTX_2.3_distilled_t2v",
+      "sha256": "b698c9821f460972045b7fad02a025cd2d71c6819a31c08e47800c3938f0d731"
+    },
+    {
+      "video_path": "fake/Studio_Interview/HunyuanVideo_1.5_14b_i2v/N8kZKuZAOog_0_0to497.mp4",
+      "label": "fake",
+      "generator": "HunyuanVideo_1.5_14b_i2v",
+      "sha256": "91162d70c4d21aa88f59026082b7e14941b870ce1295ccbb1faa1859a3db54ba"
+    },
+    {
+      "video_path": "fake/Studio_Interview/HunyuanVideo_1.5_14b_i2v/Q3zFPi1XzIY_3_0to244.mp4",
+      "label": "fake",
+      "generator": "HunyuanVideo_1.5_14b_i2v",
+      "sha256": "01642555b59b9668970e837dd8ab120d2f19535f8c344111f36ceca0149b678f"
+    },
+    {
+      "video_path": "fake/Direct_to_Camera_Casual/Wan_2.2_14b_t2v/prfxjrz0_0k_1_809to1116.mp4",
+      "label": "fake",
+      "generator": "Wan_2.2_14b_t2v",
+      "sha256": "121775fb6b723ebf58127457234ef4f1ccc7e4dbb69d931ca16665dbb6596ab3"
+    },
+    {
+      "video_path": "fake/Direct_to_Camera_Casual/LTX_2.3_distilled_i2v/_sAB7iggztY_10_0to351.mp4",
+      "label": "fake",
+      "generator": "LTX_2.3_distilled_i2v",
+      "sha256": "2b65dc7fd3228fbd16989d7fc67524d98016aaad9a581cc302a9f093bd29e3fe"
+    },
+    {
+      "video_path": "fake/Official_Statement/LTX_2.3_distilled_i2v/008_3.mp4",
+      "label": "fake",
+      "generator": "LTX_2.3_distilled_i2v",
+      "sha256": "24916af355a5f4005d636dbcb7dd9c61f3f21d227431b43d5f34d43c66013000"
+    },
+    {
+      "video_path": "fake/Official_Statement/HunyuanVideo_1.5_14b_i2v/003_8.mp4",
+      "label": "fake",
+      "generator": "HunyuanVideo_1.5_14b_i2v",
+      "sha256": "737f1cd54b91c75126dde44f202b712ab7abc00e0b88d0164012af4e5a234e9d"
+    },
+    {
+      "video_path": "fake/Official_Statement/Wan_2.2_14b_t2v/002_5.mp4",
+      "label": "fake",
+      "generator": "Wan_2.2_14b_t2v",
+      "sha256": "bff10a98e89c7bb4a5071f1bfe6efa7b70328c0eebc19d007d00a904b45960c4"
+    }
+  ]
+}

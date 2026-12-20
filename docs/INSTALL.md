@@ -12,6 +12,8 @@ Use Linux with Python 3.12 and its venv module, Node 22, npm, curl and a POSIX s
 
 Use `./run_benchmarks.sh --help` to list the experiment options. `--mode cpu-suite --subset 200 --workers 1 2 4 6 12` runs the sequential reference and all listed worker configurations for the three CPU parallel modes. Pass a separate output directory for each experiment. The CLI saves one atomic checkpoint after each completed trial, keyed by code, host, subset hashes and inference settings. Run the same command to resume. JSON contains per-frame scores and trial timings. CSV and figures summarize the repetitions.
 
+For the revised academic study, run `./scripts/cpu_study.sh`. This limits local CPU measurements to 20 balanced clips. Run the complete 200-video evaluation using the T4 notebook.
+
 The CPU package is intentional for this laptop. For NVIDIA T4 experiments use the Colab notebook with Colab’s CUDA-enabled PyTorch installation. Upload the project ZIP and authenticate in the notebook. Export its JSON through the notebook and use **Results → Import benchmark** locally. Check the recorded device and software versions before comparing results from different hosts.
 
 The DF26 credential, raw clips, local uploads, database, virtual environment, models, run logs and Node modules are excluded from the submission.

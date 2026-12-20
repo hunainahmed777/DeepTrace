@@ -1,16 +1,9 @@
 # DeepTrace progress
 
-| Phase | Verified milestone | Outstanding |
-|---|---|---|
-| Setup and data integration | Private main branch; pinned DF26 revision; 100 real and 100 open-weight videos; all 200 SHA-256 checks and 3,200 decoded samples passed. | No further downloading required locally. |
-| Detection and parallel computing | Official GenD and face weights verified. Real CPU inference produced 16 frame scores per pilot clip. Two-process predictions agreed exactly. Both MPI schedulers passed full-size message transport tests. | Repeated numerical comparisons, CUDA on external hardware. |
-| Frontend and backend | Four connected pages; SQLite history; production build; four viewport tests passed and screenshots inspected. Local startup and shutdown verified. | Verify a completed result in the player and startup scripts. |
-| Testing and benchmarking | 14 backend tests passed. Repeated sequential and two-process DF26 pilots completed. | Record achieved experiment coverage and graphs; Colab T4 unavailable locally. |
-| Final submission | Proposal and UI reference reviewed. | Refresh the Word report, ZIP and synchronization receipt as measurements complete. |
+1. **Setup and data integration.** Complete. All 200 original DF26 clips match their official hashes. All 3,200 selected frames decoded. The fixed CPU selection is recorded in `artifacts/cpu-selection.json`.
+2. **Detection and parallel computing.** Official GenD scoring works. Sequential and multiprocessing pilot scores agree exactly. Both real MPI schedulers are implemented. CUDA code and the T4 notebook are prepared; this laptop has no CUDA device.
+3. **Frontend and backend.** The reference-based workstation, history, dataset and benchmark pages are functional. Four viewport screenshots inspected. Startup and stop verified. End-to-end upload, scoring, play/pause, export, history reopening and marker seeking verified with a separate portrait fixture (16 genuine scores; selected marker sought to 1.75 s). Two actual DF26 pilot results can also be reopened from local history.
+4. **Testing and benchmarking.** 15 backend tests and four browser tests passed. Existing two-video pilots and raw checkpoints are retained. The revised CPU study uses **20 fixed videos**, three trials, 1/2/4/6/12 multiprocessing workers and two matched MPI workers per scheduler. The **full 200-video evaluation is reserved for Colab T4**.
+5. **Final submission.** README, viva guide, Word report, architecture, figures, receipt generator and ZIP exist. Refresh the academic results and ZIP after the revised runs.
 
-Next step: finish the pilot, verify result export and package genuine measurements.
-The existing 200 digests also match the official LFS SHA-256 values. Raw benchmark trials now checkpoint individually for resumption after interruption. The first timed two-video sequential trial completed in 60.05 s; see the repeated measurements before interpreting scaling.
-- Repeated sequential pilot complete: 62.78 ± 2.42 seconds for two DF26 videos, three repetitions. Numerical differences were within tolerance. The pilot AUROC was 0.00 (one video per class).
-- Installation and stop/start passed. Final consolidated verification so far: 15 backend tests, four browser tests, TypeScript check and production build passed. Multiprocessing and MPI repetitions are running.
-
-Two-process pilot: 61.45 ± 3.38 s, speedup 1.02; zero frame-score difference. Installation, notebook, eight-page Word report, viva guide and private-repository ZIP are available. MPI pilot comparisons are in progress.
+Next: finish the current real-data checks and three-repetition CPU measurements; update the concise report and private GitHub release. No further feature expansion is planned.

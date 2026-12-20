@@ -88,7 +88,7 @@ class Config(BaseModel):
     workers:int=1
     batch:int=1
     repeats:int=Field(3,ge=3,le=20)
-    subset:int=Field(200,ge=2,le=200)
+    subset:int=Field(20,ge=2,le=200)
 
 @app.post("/api/jobs/{kind}")
 def start(kind:str,cfg:Config):
@@ -157,7 +157,10 @@ def export(key:str,fmt:str):
     if fmt=="json": data=json.dumps(obj,indent=2); mime="application/json"
     elif fmt=="csv":
         handle=io.StringIO(); w=csv.writer(handle)
-        if "runs" in obj:
+        if obj.get("kind")=="evaluation":
+            w.writerow(["video","ground_truth","mean_score","error"])
+            w.writerows([[r["video_path"],r["label"],r.get("score"),r.get("error")] for r in obj["rows"]])
+        elif "runs" in obj:
             cols=["mode","workers","batch","seconds","sd","throughput","speedup","efficiency","auroc","amdahl"]
             w.writerow(cols);w.writerows([[r[c] for c in cols] for r in obj["runs"]])
         else:
@@ -167,7 +170,7 @@ def export(key:str,fmt:str):
         from docx import Document
         doc=Document(); doc.add_heading("DeepTrace analysis report",0)
         doc.add_paragraph(obj.get("name","DF26 benchmark"))
-        for k in ("mode","score","runtime","error","parallel_fraction"):
+        for k in ("mode","score","runtime","error","parallel_fraction","auroc","completed","expected","device","seconds"):
             if k in obj: doc.add_paragraph(f"{k.replace('_',' ').title()}   {obj[k]}")
         for r in obj.get("runs",[]): doc.add_paragraph(f"{r['mode']}   {r['seconds']:.3f} seconds   AUROC {r['auroc']}")
         for t,s in zip(obj.get("timestamps",[]),obj.get("scores",[])): doc.add_paragraph(f"{t:.3f} s    {s:.6f}")
@@ -177,12 +180,17 @@ def export(key:str,fmt:str):
 
 @app.post("/api/import")
 def import_benchmark(file:UploadFile):
-    from .imports import validate_report
+    from .imports import validate_report,validate_evaluation
     try:
         raw=file.file.read(32_000_001)
         if len(raw)>32_000_000: raise ValueError()
-        obj=validate_report(json.loads(raw))
-        key=store.save("benchmark",dict(obj,name="Imported DF26 benchmark",mode="Imported"))
+        obj=json.loads(raw)
+        if isinstance(obj,dict) and obj.get("kind")=="evaluation":
+            obj=validate_evaluation(obj)
+            key=store.save("evaluation",dict(obj,name="DF26 · T4 evaluation"))
+        else:
+            obj=validate_report(obj)
+            key=store.save("benchmark",dict(obj,name="Imported DF26 benchmark",mode="Imported"))
     except (KeyError,ValueError,TypeError,AssertionError,IndexError):
         raise HTTPException(422,"Invalid DeepTrace benchmark export")
     return dict(id=key)

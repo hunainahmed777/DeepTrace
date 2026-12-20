@@ -4,7 +4,9 @@ A local workstation for studying **Parallel and Distributed Deepfake Video Detec
 
 DeepTrace measures the cost of decoding, aligning and scoring talking-head videos. Its analysis screen links each GenD frame score to the source video. A higher score indicates stronger model evidence for the generated class. The score has no empirical calibration as a probability.
 
-![DeepTrace analysis workspace](docs/screenshots/analysis-1440.png)
+![A completed analysis in the DeepTrace workstation](docs/screenshots/completed-1440.png)
+
+The screenshot uses a short playback fixture made from the US Navy portrait of Grace Hopper distributed with Matplotlib. Its 16 scores came from GenD. Only actual DF26 clips enter the reported academic experiments.
 
 ## Run locally
 
@@ -64,8 +66,10 @@ MPI worker counts exclude rank zero. For multiple hosts, use a shared project, e
 ```sh
 ./run_tests.sh
 ./run_benchmarks.sh --subset 2 --mode Multiprocessing --workers 2 --output artifacts/pilot/benchmark.json
-./run_benchmarks.sh --subset 200 --mode cpu-suite --workers 1 2 4 6 12 --output artifacts/full/benchmark.json
+./scripts/cpu_study.sh
 ```
+
+The revised CPU study uses the first 10 real and 10 generated clips in the seeded manifest. It compares 1, 2, 4, 6 and 12 multiprocessing workers and two matched MPI workers per scheduler. The original 100 + 100 selection remains intact for final T4 detection evaluation. See [the fixed CPU selection](artifacts/cpu-selection.json).
 
 Each experiment includes a same-host sequential baseline and three or more repetitions. Sample endpoints are included. Rounding the 16 frame indices may repeat frames in a short clip. OpenCV supplies timestamps after decoding each actual frame. A missing face or decoding error is recorded against the video. Benchmarks require complete coverage for their selected videos. A failed clip stops the comparison and leaves completed CLI trials checkpointed.
 

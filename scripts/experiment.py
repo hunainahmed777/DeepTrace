@@ -8,7 +8,7 @@ from backend.store import save
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument("--subset",type=int,choices=[2,10,50,200],default=200)
+    p.add_argument("--subset",type=int,choices=[2,10,20,50,200],default=20)
     p.add_argument("--mode",choices=["Sequential","Multiprocessing","MPI Static","MPI Dynamic","CUDA GPU","cpu-suite"],default="cpu-suite")
     p.add_argument("--workers",type=int,nargs="+",choices=[1,2,4,6,12],default=[1,2,4,6,12])
     p.add_argument("--batches",type=int,nargs="+",choices=[1,8,16,32],default=[1,8,16,32])

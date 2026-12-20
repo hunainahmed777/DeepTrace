@@ -6,7 +6,7 @@ export type Config={mode:string,workers:number,batch:number,repeats:number,subse
 export type Job={stage:string,done:number,total:number,elapsed:number,result?:string[]|number,error?:string}
 export type Run={mode:string,workers:number,batch:number,seconds:number,sd:number,throughput:number,speedup:number,efficiency:number|null,amdahl:number|null,auroc:number,roc:number[][],trials:{activity:{worker:number,busy:number}[]}[]}
 export type Benchmark={id:string,runs:Run[],selection:string[],parallel_fraction:number}
-export const defaults:Config={mode:'Sequential',workers:2,batch:8,repeats:3,subset:200}
+export const defaults:Config={mode:'Sequential',workers:2,batch:8,repeats:3,subset:20}
 export async function api<T>(path:string,options?:RequestInit):Promise<T>{
  const r=await fetch('/api/'+path,options)
  if(!r.ok){const data=await r.json().catch(()=>({}));throw new Error(typeof data.detail==='string'?data.detail:'Request failed ('+r.status+')')}

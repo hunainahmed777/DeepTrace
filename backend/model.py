@@ -20,6 +20,8 @@ def load(device):
                             if k.startswith("feature_extractor.vision_model.")}, assign=True)
     probe.load_state_dict({k.removeprefix("model.linear."): v for k,v in state.items()
                            if k.startswith("model.linear.")}, assign=True)
+    embeddings = vision.vision_model.embeddings
+    embeddings.position_ids = torch.arange(embeddings.num_positions).expand((1, -1))
     return vision.eval().to(device), probe.eval().to(device)
 
 def score(images, device):

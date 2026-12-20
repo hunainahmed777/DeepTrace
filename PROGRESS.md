@@ -1,8 +1,11 @@
 # DeepTrace progress
 
-- Inspected the supplied proposal and visual reference. Private repository and verified author configured on main.
-- DF26 access verified. All 200 deterministic downloads match their local integrity manifest, including 100 real and 100 open-weight fakes. Data and credentials are excluded from Git.
-- Official GenD and face detector weights downloaded and checksum-verified. Sequential, bounded multiprocessing, MPI and CUDA code shares the same sampling and inference path.
-- API, SQLite history, four frontend pages and exports implemented. TypeScript and production compilation passed.
-- In progress: full-subset decoding validation and repeated genuine CPU pilot. Next: consolidate backend/MPI/browser tests, inspect four screenshots, execute available experiments and package the report.
-- No local NVIDIA GPU. Colab T4 measurements require an external runtime.
+| Phase | Verified milestone | Outstanding |
+|---|---|---|
+| Setup and data integration | Private main branch; pinned DF26 revision; 100 real and 100 open-weight videos; all 200 SHA-256 checks and 3,200 decoded samples passed. | No further downloading required locally. |
+| Detection and parallel computing | Official GenD and face weights verified. Real CPU inference produced 16 frame scores per pilot clip. Both MPI schedulers passed full-size message transport tests. | Repeated numerical comparisons, CUDA on external hardware. |
+| Frontend and backend | Four connected pages; SQLite history; production build; 4 viewport interaction tests passed and screenshots inspected. | Verify a completed result in the player and startup scripts. |
+| Testing and benchmarking | 14 backend tests passed. Repeated two-video DF26 pilot in progress. | Record achieved experiment coverage and graphs; Colab T4 unavailable locally. |
+| Final submission | Proposal and UI reference reviewed. | Notebook, final Word report, README, viva guide, ZIP and synchronization audit. |
+
+Next step: finish the pilot, verify result export and package genuine measurements.

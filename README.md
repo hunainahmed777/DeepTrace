@@ -8,6 +8,10 @@ DeepTrace measures the cost of decoding, aligning and scoring talking-head video
 
 The screenshot uses a short playback fixture made from the US Navy portrait of Grace Hopper distributed with Matplotlib. Its 16 scores came from GenD. Only actual DF26 clips enter the reported academic experiments.
 
+## Project scope
+
+This academic project investigates both detection behavior and computational performance. The workstation visualizes model evidence; it cannot establish whether a particular video is authentic. The two-video CPU pilot and the larger GPU evaluation answer different experimental questions. Consult the recorded methodology, sample coverage and limitations before drawing conclusions.
+
 ## Run locally
 
 Linux, Python 3.12, Node 22, npm and curl are required. The workstation serves the built React interface and FastAPI API from one loopback port. SQLite, uploads and job logs live in the ignored `data/` directory.

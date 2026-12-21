@@ -34,7 +34,7 @@ The consolidated verification passed 15 backend tests, four Playwright viewport 
 | 2 | MPI Static | 2 | 1 | 3 | 63.81 ± 4.44 | 0.984 | 0.000 |
 | 2 | Multiprocessing | 2 | 1 | 3 | 61.45 ± 3.38 | 1.022 | 0.000 |
 
-The revised local timing protocol is fixed at 10 real plus 10 open-weight generated videos, three repetitions per configuration. The full 200-video evaluation is reserved for Colab T4. Two-video pilots are preserved separately. Full 200-video configurations with an exported repeated result: 0. All other configuration and subset combinations remain unreported. CUDA and true multi-host distributed timings require external hardware. Local MPI uses separate processes on one Ryzen workstation. 
+The revised local timing protocol is fixed at 10 real plus 10 open-weight generated videos, three repetitions per configuration. The full 200-video evaluation was completed on Kaggle T4. Two-video pilots are preserved separately. Full 200-video configurations with an exported repeated result: 0. All other configuration and subset combinations remain unreported. CUDA and true multi-host distributed timings require external hardware. Local MPI uses separate processes on one Ryzen workstation.
 
 ## 5. Final submission
 
@@ -47,4 +47,6 @@ The revised local timing protocol is fixed at 10 real plus 10 open-weight genera
 - Submission ZIP: `artifacts/DeepTrace_Submission.zip`. The packager includes only tracked project files.
 - GitHub: [private DeepTrace repository](https://github.com/hunainahmed777/DeepTrace), branch `main`. Final synchronization, commit count and revision are recorded in the distribution receipt beside the ZIP.
 
-Final verification also completed one MPI Dynamic trial on the two-video selection in 62.48 s. All frame scores matched the sequential reference exactly. Three-run dynamic statistics were not collected. The current test run passed 15 backend tests and four browser tests, including the production build. Kaggle account authentication was verified, but no GPU experiment was executed. The gated DF26 token must be supplied to the GPU runtime. Run `python -m scripts.t4_evaluation` from the prepared environment using the supplied T4 notebook. The revised local 20-video benchmark can be run with `./scripts/cpu_study.sh`.
+Final verification also completed one MPI Dynamic trial on the two-video selection in 62.48 s. All frame scores matched the sequential reference exactly. Three-run dynamic statistics were not collected. The current test run passed 15 backend tests and four browser tests, including the production build.
+
+The completed Kaggle Tesla T4 evaluation scored 200 of 200 DF26 videos at batch size 16 with video AUROC 0.7127 in 1,434.72 s. The evaluation JSON and matching CSV are archived in `artifacts/t4-evaluation/`. The export preserves 93 negative decoder timestamps. Kaggle produced no separate repeated GPU benchmark. The 20-video CPU study has three sequential trials (701.77 ± 206.91 s), with parallel configurations pending.

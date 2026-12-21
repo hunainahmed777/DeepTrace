@@ -20,6 +20,8 @@ def report():
     docfiles=sorted((ROOT/"artifacts").glob("**/benchmark.json"))
     experiments=[(p,json.loads(p.read_text())) for p in docfiles]
     experiments.sort(key=lambda pair:(len(pair[1]["selection"]),len(pair[1]["runs"])))
+    evaluation_path=ROOT/"artifacts/t4-evaluation/evaluation.json"
+    evaluation=json.loads(evaluation_path.read_text()) if evaluation_path.exists() else None
     runs={}
     for p,experiment in experiments:
         for r in experiment["runs"]:
@@ -86,6 +88,24 @@ def report():
             p=experiments[-1][0].parent/"Runtime-(s).png"
             if p.exists():d.add_picture(str(p),width=Inches(5.7))
         if title=="Detection evaluation":
+            if evaluation:
+                e=evaluation
+                negatives=sum(t < 0 for row in e["rows"] for t in row.get("timestamps", []))
+                d.add_paragraph(
+                    f"The Kaggle {e['device']} evaluation scored {e['completed']} of "
+                    f"{e['expected']} videos at batch size {e['batch']}. Video AUROC "
+                    f"was {e['auroc']:.4f} across 100 real and 100 generated videos."
+                )
+                d.add_paragraph(
+                    f"The single evaluation took {e['seconds']:.2f} s. The repeated CUDA "
+                    "benchmark and same-host CPU baseline are unavailable, so GPU speedup "
+                    "and timing variance cannot be estimated."
+                )
+                if negatives:
+                    d.add_paragraph(
+                        f"The raw export preserves {negatives} negative decoder timestamps. "
+                        "Video scores are computed from frame scores independently of timestamps."
+                    )
             for n in sorted({k[0] for k in runs}):
                 r=next(v for k,v in runs.items() if k[0]==n)
                 d.add_paragraph(f"Measured sequential AUROC for the {n}-video selection: {r['auroc']:.4f}.")

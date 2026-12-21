@@ -38,3 +38,7 @@ The timing differences are small relative to the observed variation. Video AUROC
 The consolidated suite passed 15 backend tests and 4 browser tests. TypeScript checking and production build passed. One real DF26 MPI Dynamic trial completed in 62.48 s, with zero maximum frame-score difference against the sequential baseline. Its raw output is in `artifacts/pilot-MPI-Dynamic/trial.json`. Additional repetitions were stopped to honor the requested time limit.
 
 Kaggle account authentication and notebook listing succeeded. GPU inference was not run. The gated DF26 Hugging Face credential must be made available inside a GPU runtime. The existing `notebooks/DeepTrace_T4.ipynb` prepares the dataset and runs `python -m scripts.t4_evaluation`. The 20-video CPU study can be resumed with `./scripts/cpu_study.sh`. No 20-video comparison or full 200-video AUROC is claimed.
+
+## Kaggle results follow-up
+
+The completed Kaggle Tesla T4 evaluation scored 200 of 200 DF26 videos at batch size 16 with video AUROC 0.7127 in 1,434.72 s. The evaluation JSON and matching CSV are archived in `artifacts/t4-evaluation/`. The export preserves 93 negative decoder timestamps. Kaggle produced no separate repeated GPU benchmark. The 20-video CPU study has three sequential trials (701.77 ± 206.91 s), with parallel configurations pending. The evaluation was imported into DeepTrace.

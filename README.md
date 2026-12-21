@@ -93,4 +93,6 @@ On the same two selected DF26 clips, sequential execution took **62.78 ± 2.42 s
 
 ![Measured two-video CPU runtimes with standard deviations](artifacts/pilot-Multiprocessing/Runtime-%28s%29.png)
 
-A single MPI Dynamic pilot on the same two clips took 62.48 seconds and matched the sequential frame scores exactly. Its raw trial is in `artifacts/pilot-MPI-Dynamic/trial.json`. Three repetitions and the 20-video study remain outstanding. Kaggle authentication was verified, while the gated DF26 credential still needs to be configured as a runtime secret for GPU evaluation. The provided Colab notebook runs the same full-set CUDA evaluation.
+A single MPI Dynamic pilot on the same two clips took 62.48 seconds and matched the sequential frame scores exactly. Its raw trial is in `artifacts/pilot-MPI-Dynamic/trial.json`.
+
+The completed Kaggle Tesla T4 evaluation scored 200 of 200 DF26 videos at batch size 16 with video AUROC 0.7127 in 1,434.72 s. The evaluation JSON and matching CSV are archived in `artifacts/t4-evaluation/`. The export preserves 93 negative decoder timestamps. Kaggle produced no separate repeated GPU benchmark. The 20-video CPU study has three sequential trials (701.77 ± 206.91 s), with parallel configurations pending.

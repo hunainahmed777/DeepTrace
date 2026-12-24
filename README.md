@@ -1,6 +1,6 @@
 # DeepTrace
 
-A local workstation for studying **Parallel and Distributed Deepfake Video Detection**, an Air University Parallel and Distributed Computing project by Abdullah Ehsan (231162) and Hunain Ahmed (231156), supervised by Dr Tahir Akram.
+A local workstation for studying **Parallel and Distributed Deepfake Video Detection**, an Air University Parallel and Distributed Computing project by Abdullah Ehsan (231162) and Hunain Ahmed, supervised by Dr Tahir Akram.
 
 DeepTrace measures the cost of decoding, aligning and scoring talking-head videos. Its analysis screen links each GenD frame score to the source video. A higher score indicates stronger model evidence for the generated class. The score has no empirical calibration as a probability.
 
@@ -34,7 +34,7 @@ DF26 requires an authenticated Hugging Face account that has accepted its evalua
 .venv/bin/python -c 'from backend.dataset import validate; print(validate())'
 ```
 
-The downloader pins the dataset revision, sorts official metadata paths, samples 100 real clips and 100 open-weight fakes with seed 231156, and preserves official source metadata and labels. Hub caching supports resumption. Size checks, SHA-256 digests and sampled decoding detect incomplete or changed files. The manifest at `data/df26.json` identifies every selected clip. Redistribution of the source clips is restricted. [Official DF26 dataset card](https://huggingface.co/datasets/DF26/DF26)
+The downloader pins the dataset revision, sorts official metadata paths, samples 100 real clips and 100 open-weight fakes using the downloader’s fixed seed, and preserves official source metadata and labels. Hub caching supports resumption. Size checks, SHA-256 digests and sampled decoding detect incomplete or changed files. The manifest at `data/df26.json` identifies every selected clip. Redistribution of the source clips is restricted. [Official DF26 dataset card](https://huggingface.co/datasets/DF26/DF26)
 
 GenD-CLIP-L/14 uses the authors’ checkpoint, five-point face alignment, bicubic 224-pixel preprocessing, CLIP RGB normalization, pooled vision features, L2 normalization and a two-class linear probe. DeepTrace memory-maps the vision weights and probe directly from safetensors. The upstream code’s unused projection and text encoder are unnecessary for the forward pass. The model setup script pins and verifies its three downloaded assets. InsightFace weights are for non-commercial research. [GenD implementation](https://github.com/yermandy/GenD) · [GenD model card](https://huggingface.co/yermandy/GenD_CLIP_L_14)
 
